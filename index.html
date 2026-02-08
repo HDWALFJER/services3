@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>عين العراق</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#004080">
+<link rel="icon" href="icons/icon-192.png">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+  font-family:Arial,sans-serif;
+  background:#f7f9fa;
+  text-align:center;
+  padding:20px;
+}
+
+/* شعار وزارة الداخلية */
+.logo-box{
+  background:linear-gradient(135deg,#0b3c5d,#004080);
+  color:#fff;
+  padding:15px;
+  border-radius:15px;
+  margin-bottom:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+.logo-box i{
+  font-size:32px;
+  margin-bottom:5px;
+  display:block;
+}
+.logo-box h2{
+  margin:5px 0 0;
+  font-size:22px;
+}
+.logo-box span{
+  font-size:14px;
+  opacity:.9;
+}
+
+h1,h2{color:#333}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:15px;
+  margin-top:30px;
+}
+
+.btn{
+  display:flex;
+  align-items:center;
+  color:#fff;
+  padding:12px 15px;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+  text-decoration:none;
+}
+.btn i{margin-left:10px;font-size:20px}
+.blue{background:#004080}
+.green{background:#28a745}
+.red{background:#dc3545}
+.gray{background:#6c757d}
+.black{background:#343a40}
+.purple{background:#6f42c1}
+.brown{background:#8b4513}
+.pink{background:#e83e8c}
+.teal{background:#20c997}
+.olive{background:#556b2f}
+.darkgreen{background:#006400}
+.btn:hover{opacity:.85}
+
+form{
+  max-width:500px;
+  margin:40px auto;
+  text-align:right;
+}
+select,textarea,button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:10px;
+  font-size:16px;
+}
+button{
+  background:#0069d9;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شعار وزارة الداخلية -->
+<div class="logo-box">
+  <i class="fas fa-shield-halved"></i>
+  <h2>وزارة الداخلية</h2>
+  <span>جمهورية العراق</span>
+</div>
+
+<!-- عنوان التطبيق -->
+<h1>👁️ عين العراق</h1>
+<p style="color:#555;margin-top:-10px">منصة الشكاوى والخطوط الساخنة</p>
+
+<div class="grid">
+  <a class="btn teal" onclick="callWithLocation('911')"><i class="fas fa-bullhorn"></i> الشكاوي العامة</a>
+  <a class="btn blue" onclick="callWithLocation('497')"><i class="fas fa-handshake"></i> الشرطة المجتمعية</a>
+  <a class="btn blue" onclick="callWithLocation('07727815321')"><i class="fas fa-shield-halved"></i> شرطة الرصافة</a>
+  <a class="btn blue" onclick="callWithLocation('427')"><i class="fas fa-shield-halved"></i> شرطة الكرخ</a>
+  <a class="btn gray" onclick="callWithLocation('455')"><i class="fas fa-car"></i> المرور العامة</a>
+  <a class="btn blue" onclick="callWithLocation('104')"><i class="fas fa-user-shield"></i> الشرطة</a>
+  <a class="btn pink" onclick="callWithLocation('139')"><i class="fas fa-child"></i> رعاية الأسرة</a>
+  <a class="btn purple" onclick="callWithLocation('178')"><i class="fas fa-capsules"></i> مكافحة المخدرات</a>
+  <a class="btn pink" onclick="callWithLocation('477')"><i class="fas fa-users"></i> حماية الأسرة</a>
+  <a class="btn gray" onclick="callWithLocation('499')"><i class="fas fa-id-badge"></i> الهويات والأسلحة</a>
+  <a class="btn purple" onclick="callWithLocation('5604')"><i class="fas fa-comments"></i> شكاوى المواطنين</a>
+  <a class="btn black" onclick="callWithLocation('454')"><i class="fas fa-skull-crossbones"></i> مكافحة الإرهاب</a>
+  <a class="btn teal" onclick="callWithLocation('131')"><i class="fas fa-lock"></i> الأمن الوطني</a>
+  <a class="btn blue" onclick="callWithLocation('150')"><i class="fas fa-building-shield"></i> شؤون الشرطة</a>
+  <a class="btn brown" onclick="callWithLocation('144')"><i class="fas fa-eye"></i> وكالة الاستخبارات</a>
+  <a class="btn brown" onclick="callWithLocation('130')"><i class="fas fa-star"></i> قيادة العمليات</a>
+  <a class="btn green" onclick="callWithLocation('122')"><i class="fas fa-ambulance"></i> الإسعاف</a>
+  <a class="btn black" onclick="callWithLocation('533')"><i class="fas fa-user-secret"></i> مكافحة إجرام بغداد</a>
+  <a class="btn olive" onclick="callWithLocation('424')"><i class="fas fa-user-ninja"></i> المخابرات الوطنية</a>
+  <a class="btn red" onclick="callWithLocation('115')"><i class="fas fa-fire-extinguisher"></i> الدفاع المدني</a>
+  <a class="btn darkgreen" onclick="callWithLocation('160')"><i class="fas fa-landmark"></i> الأمانة العامة</a>
+</div>
+
+<h2>✉️ إرسال بلاغ أو رسالة</h2>
+
+<form onsubmit="sendMessage();return false;">
+<select id="service">
+  <option value="">-- اختر الجهة --</option>
+  <option>الشكاوي العامة</option>
+  <option>الشرطة المجتمعية</option>
+  <option>شرطة الرصافة</option>
+  <option>شرطة الكرخ</option>
+  <option>المرور العامة</option>
+  <option>رعاية الأسرة</option>
+  <option>مكافحة المخدرات</option>
+  <option>حماية الأسرة</option>
+  <option>الهويات والأسلحة</option>
+  <option>شكاوى المواطنين</option>
+  <option>مكافحة الإرهاب</option>
+  <option>الأمن الوطني</option>
+  <option>شؤون الشرطة</option>
+  <option>وكالة الاستخبارات</option>
+  <option>قيادة العمليات</option>
+  <option>الإسعاف</option>
+  <option>مكافحة إجرام بغداد</option>
+  <option>المخابرات الوطنية</option>
+  <option>الدفاع المدني</option>
+  <option>الأمانة العامة</option>
+</select>
+
+<textarea id="message" rows="5" placeholder="اكتب رسالتك هنا..."></textarea>
+<button type="submit">📤 إرسال</button>
+</form>
+
+<script>
+const numbers = {
+  "الشكاوي العامة":"911",
+  "الشرطة المجتمعية":"497",
+  "شرطة الرصافة":"07727815321",
+  "شرطة الكرخ":"427",
+  "المرور العامة":"455",
+  "رعاية الأسرة":"139",
+  "مكافحة المخدرات":"178",
+  "حماية الأسرة":"477",
+  "الهويات والأسلحة":"499",
+  "شكاوى المواطنين":"5604",
+  "مكافحة الإرهاب":"454",
+  "الأمن الوطني":"131",
+  "شؤون الشرطة":"150",
+  "وكالة الاستخبارات":"144",
+  "قيادة العمليات":"130",
+  "الإسعاف":"122",
+  "مكافحة إجرام بغداد":"533",
+  "المخابرات الوطنية":"424",
+  "الدفاع المدني":"115",
+  "الأمانة العامة":"160"
+};
+
+function sendMessage(){
+  const s = document.getElementById("service").value;
+  const m = document.getElementById("message").value.trim();
+  if(!s || !m){
+    alert("يرجى إكمال البيانات");
+    return;
+  }
+  location.href = `sms:${numbers[s]}?body=${encodeURIComponent(m)}`;
+}
+
+function callWithLocation(num){
+  if(!confirm("هل تود إرسال موقعك الحالي؟")){
+    location.href = `tel:${num}`;
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    p=>{
+      const msg = `موقعي الحالي:\nLat: ${p.coords.latitude}\nLng: ${p.coords.longitude}`;
+      location.href = `sms:${num}?body=${encodeURIComponent(msg)}`;
+      setTimeout(()=>location.href=`tel:${num}`,2000);
+    },
+    ()=>location.href=`tel:${num}`
+  );
+}
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>

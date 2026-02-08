@@ -1,0 +1,23 @@
+{
+  "name": "أرقام الطوارئ في العراق",
+  "short_name": "طوارئ العراق",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f7f9fa",
+  "theme_color": "#004080",
+  "lang": "ar",
+  "dir": "rtl",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
